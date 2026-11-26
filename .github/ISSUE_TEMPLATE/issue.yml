@@ -20,24 +20,7 @@ body:
     validations:
       required: true
 
-  - type: textarea
-    id: oop
-    attributes:
-      label: "🧠 Welke OOP-concepten komen hierbij kijken?"
-      description: "Denk zelf na vóór je de AI iets vraagt. Welke klassen bestaan al? Erf je ergens van? Heb je een trait of interface nodig? Gokken mag."
-      placeholder: "Line erft van Shape. Misschien heeft hij ook de trait HasRotation nodig?"
-    validations:
-      required: true
-
-  - type: textarea
-    id: bestanden
-    attributes:
-      label: "📂 Welke bestanden ga ik waarschijnlijk maken of aanpassen?"
-      placeholder: |
-        - classes/Line.php (nieuw)
-        - index.php
-    validations:
-      required: true
+  
 
   - type: textarea
     id: criteria
