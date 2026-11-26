@@ -2,31 +2,45 @@ import * as THREE from 'three';
 import './style.css';
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x111111);
+scene.background = new THREE.Color(0xb9c9b3);
+scene.fog = new THREE.FogExp2(0xb9c9b3, 0.018);
 
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.z = 4;
+const camera = new THREE.PerspectiveCamera(
+  55,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  500
+);
+camera.position.set(0, 1.8, 8);
+camera.lookAt(0, 0.8, -20);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1;
 document.body.appendChild(renderer.domElement);
 
-const geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
-const material = new THREE.MeshStandardMaterial({ color: 0x35c96f });
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
+const groundGeometry = new THREE.PlaneGeometry(500, 500);
+const groundMaterial = new THREE.MeshStandardMaterial({
+  color: 0x4f7f3a,
+  roughness: 1,
+  metalness: 0,
+});
+const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = 0;
+scene.add(ground);
 
-const ambientLight = new THREE.AmbientLight(0xffffff, 1);
-scene.add(ambientLight);
+const hemisphereLight = new THREE.HemisphereLight(0xdde8d6, 0x31502a, 1.6);
+scene.add(hemisphereLight);
 
-const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-directionalLight.position.set(3, 4, 5);
-scene.add(directionalLight);
+const sunLight = new THREE.DirectionalLight(0xe9efd9, 2.2);
+sunLight.position.set(-20, 35, 15);
+scene.add(sunLight);
 
 function animate() {
-  cube.rotation.x += 0.01;
-  cube.rotation.y += 0.01;
   renderer.render(scene, camera);
 }
 

@@ -62,4 +62,4 @@ body:
         - label: "Elke commit voor dit issue bevat `Refs #nummer`."
           required: true
         - label: "Ik sluit dit issue met een commit die `Fixes #nummer` én mijn eigen reflectie bevat."
-          required: true
+          required: truet
